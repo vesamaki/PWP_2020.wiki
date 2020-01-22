@@ -176,6 +176,8 @@ Users can update data of a specific ride by ID.
 Users can delete a ride specified by ID.
 * _HOW TO UPDATE ACCUMULATED STATISTICS? EVERYTIME when adding/updating/modifying? PERIODICALLY once in 10min / one hour/ a day?_
 
+![Concepts & Relations Diagram](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/MainConcepts%26Relations.PNG)
+
 Additional functionality:  
 If time, add ingestion of .gpx -files instead of manual ride data input.
 
