@@ -54,7 +54,7 @@ Describe the Web API briefly and comment which is the main functionality that it
 
 Justify also why you want to implement this API. Comment why a developer would like to integrate this API into their application. Try to "sell" the API to your potential customers.
 
-A really short version of an overview for the RESTful Web API could be: 
+A really short version of an overview for the RESTful Web API could be:
 
 <em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] Clients using this service may implement applications similar to [...]“</em>
 
@@ -93,6 +93,16 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 
 :pencil2: *Write here your description*
 
+**Cyclist equipment usage API**
+
+The purpose of this API is to help enthusiastic cyclist who are interested in the condition of their equipment (mainly bikes) to keep track of ridden hours per bike and per component.
+Especially in mountain biking, the suspension parts found in modern bikes have recommended service intervals given by the manufacturer in hours. Yet, for many people, myself included, it's hard to commit to consistent manual logging. However, many of us cyclists like to record GPS-tracks of our rides, which is an excellent source for ride duration data. So, as long as one keeps track of which parts are put in to the bikes and when they are replaced, we can put a computer to do the tracking for us, provided that we upload our GPS-track to the system.
+
+The main idea is, that using this API, clients are able set up their equipment and monitor the hours accumulated to each component, so they have more information to make decisions about maintenance and replacement of component.
+
+For this course project work, I will limit the functionality in the client program to only accept manual duration data input, but as future development, the final result could be to integrate with an API of a fitness service like Strava or Suunto Movescount, where our devices automatically upload recordings and automate the system, further removing manual input from the user.
+
+
 ## Main concepts and relations
 ---
 <details>
@@ -103,13 +113,13 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 <bloquote>
 <strong>Define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users. This section will be used in Deadline 3 to generate the list of resources. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
 
-A description of the main concepts for the Forum API could be: 
+A description of the main concepts for the Forum API could be:
 
 <em>"The API permits users send messages. The forum contains a list of categories and a list of users. Each category specifies a name, a description and a thread. A thread is [...]The forum may contain 0 or more categories… Each category may have 0 or more threads… Users can write and read messages to a forum thread. A user has a profile, basic information, activity information (stores, for instance, all the messages sent by a user, the messages marked as favorites). [...]The user history contains information of the last 30 messages sent by the user.[…]"</em>
 
 Include a diagram which shows easily the relations among concepts.
 
-This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
+This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it.
 
 
 </bloquote>
@@ -141,7 +151,36 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 :pencil2: *Write here your text and draw the diagram*
 
+The API keeps track of USERS, who can own EQUIPMENT (bikes and components)
 
+API allows creation of USERS, with ID, COUNT of rides and ACCUMULATED DURATION.  
+User can add equipment complete with a set of sub-components.  
+User can modify equipment components by retiring existing parts, or by adding new ones.
+* Equipment includes information on NAME, BRAND, MODEL, DATE, STATUS (active/retired).
+* Sub-components include information on ID (autogenerated), CATEGORY (fork/shock/front-wheel/front-tyre...), BRAND, MODEL, DATE INSTALLED, ACCUMULATED DURATION, STATUS (active/retired).
+    * While adding equipment, user is forced to also add components. For a component, if no date_installed is given, then equipment date is used.
+    * A component can be retired, and thus will no longer accumulate duration.
+    * New components can be added, and accumulate usage duration individually.
+    * Data input for components is not mandatory.
+
+Users can request listing of all their equipment.
+* Will show table for each equipment with rows for each sub-component and associated information.
+
+User can delete equipment by NAME.  
+User can delete a specific component of an added equipment by ID.  
+Users can record RIDES.
+* Rides include information on activity ID (autogenerated), DATE and TIME (started), DURATION and used equipment.
+* Server side keeps track of cumulated statistics for count of rides, accumulated duration of all rides and per equipment for each user.
+
+Users can request listing of all their rides.
+* Will return table with rows for each ride and associated information.
+Users can request listing of a specific ride by ID.
+Users can update data of a specific ride by ID.
+Users can delete a ride specified by ID.
+* _HOW TO UPDATE ACCUMULATED STATISTICS? EVERYTIME when adding/updating/modifying? PERIODICALLY once in 10min / one hour/ a day?_
+
+Additional functionality:  
+If time, add ingestion of .gpx -files instead of manual ride data input.
 
 ## API uses
 ---
@@ -230,8 +269,8 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
+||||
