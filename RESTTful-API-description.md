@@ -100,7 +100,7 @@ Especially in mountain biking, the suspension parts found in modern bikes have r
 
 The main idea is, that using this API, clients are able set up their equipment and monitor the hours accumulated to each component, so they have more information to make decisions about maintenance and replacement of component.
 
-For this course project work, I will limit the functionality in the client program to only accept manual duration data input. Further development would be to include .gpx-file uploading and parsing.
+For this course project work, I will limit the functionality in the client program to only accept manual duration data input. Further development would be to include .gpx-file uploading and parsing.  
 Also, finally, we could integrate with an API of a fitness service like Strava or Suunto Movescount, where our devices automatically upload recordings and automate the system, further removing manual input from the user.
 
 
