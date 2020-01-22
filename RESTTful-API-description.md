@@ -98,11 +98,7 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 The purpose of this API is to help enthusiastic cyclist who are interested in the condition of their equipment (mainly bikes) to keep track of ridden hours per bike and per component.
 Especially in mountain biking, the suspension parts found in modern bikes have recommended service intervals given by the manufacturer in hours. Yet, for many people, myself included, it's hard to commit to consistent manual logging. However, many of us cyclists like to record GPS-tracks of our rides, which is an excellent source for ride duration data. So, as long as one keeps track of which parts are put in to the bikes and when they are replaced, we can put a computer to do the tracking for us, provided that we upload our GPS-track to the system.
 
-The main idea is, that using this API, clients are able set up their equipment and monitor the hours accumulated to each component, so they have more information to make decisions about maintenance and replacement of component.
-
-For this course project work, I will limit the functionality in the client program to only accept manual duration data input. Further development would be to include .gpx-file uploading and parsing.  
-Also, finally, we could integrate with an API of a fitness service like Strava or Suunto Movescount, where our devices automatically upload recordings and automate the system, further removing manual input from the user.
-
+The main idea is, that using this API, it's possible to set up accounts and input information on equipment and subcomponents. Also, instances of individual rides can be input per account including duration and the system will calculate accumulated hours for to each component. This information can be retrieved through the API to help make decisions about maintenance and replacement of component.
 
 ## Main concepts and relations
 ---
@@ -222,6 +218,8 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 :pencil2: *Write here your text*
 
+For this course project work, I will limit the functionality in the client program to only accept manual duration data input. Further development would be to include .gpx-file uploading and parsing.  
+Also, finally, we could integrate with an API of a fitness service like Strava or Suunto Movescount, where our devices automatically upload recordings and automate the system, further removing manual input from the user.
 
 
 ## Related work
