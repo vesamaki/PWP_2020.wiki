@@ -218,6 +218,11 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 :pencil2: *Write here your text*
 
+A bicycle shop could create a client, which could send notifications to past customers. For this they would use this sort of API to access client and equipment information. Then at certain intervals, times of slow business (i.e during off season, like every october or january) they can query their customers info. Check each active component against known service intervals and advertise to their customers that "Hey, did you know your component x is close to next round of maintenance? How about bringing it to service again soon?". This would of course require, that the service running the API is also used by the customers on a regular basis, storing their ride information as public data. In real life, this could be i.e Strava.
+
+
+
+
 For this course project work, I will limit the functionality in the client program to only accept manual duration data input. Further development would be to include .gpx-file uploading and parsing.  
 Also, finally, we could integrate with an API of a fitness service like Strava or Suunto Movescount, where our devices automatically upload recordings and automate the system, further removing manual input from the user.
 
