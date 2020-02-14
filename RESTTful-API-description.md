@@ -98,7 +98,16 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 The purpose of this API is to help enthusiastic cyclist who are interested in the condition of their equipment (mainly bikes) to keep track of ridden hours per bike and per component.
 Especially in mountain biking, the suspension parts found in modern bikes have recommended service intervals given by the manufacturer in hours. Yet, for many people, myself included, it's hard to commit to consistent manual logging. However, many of us cyclists like to record GPS-tracks of our rides, which is an excellent source for ride duration data. So, as long as one keeps track of which parts are put in to the bikes and when they are replaced, we can put a computer to do the tracking for us, provided that we upload our GPS-track to the system.
 
-The main idea is, that using this API, it's possible to set up accounts and input information on equipment and subcomponents. Also, instances of individual rides can be input per account including duration and the system will calculate accumulated hours for to each component. This information can be retrieved through the API to help make decisions about maintenance and replacement of component.
+The main idea is, that using this API, it's possible to set up accounts and input information on equipment and subcomponents. Also, instances of individual rides can be input per account including duration and the system will calculate accumulated hours for each component. This information can be retrieved through the API to help make decisions about maintenance and replacement of component.
+
+Basic functions of the API are to
+<li>Create user accounts</li>
+<li>Store equipment and component information of a user</li>
+<li>Modify or delete equipment and component info of a user</li>
+<li>Store ride duration information of a user</li>
+<li>Modify or delete ride info of user</li>
+<li>Retrieve equipment and component information of a user</li>
+<li>Retrieve ride information of a user</li>
 
 ## Main concepts and relations
 ---
@@ -175,7 +184,7 @@ Users can request listing of all their rides.
 Users can request listing of a specific ride by ID.  
 Users can update data of a specific ride by ID.  
 Users can delete a ride specified by ID.
-* _HOW TO UPDATE ACCUMULATED STATISTICS? EVERYTIME when adding/updating/modifying? PERIODICALLY once in 10min / one hour/ a day?_
+* _HOW TO UPDATE ACCUMULATED STATISTICS IN BACKEND? EVERYTIME when adding/updating/modifying? PERIODICALLY once in 10min / one hour/ a day?_
 
 ![Concepts & Relations Diagram](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/MainConcepts%26Relations.PNG)
 
@@ -218,10 +227,9 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 :pencil2: *Write here your text*
 
-A bicycle shop could create a client, which could send notifications to past customers. For this they would use this sort of API to access client and equipment information. Then at certain intervals, times of slow business (i.e during off season, like every october or january) they can query their customers info. Check each active component against known service intervals and advertise to their customers that "Hey, did you know your component x is close to next round of maintenance? How about bringing it to service again soon?". This would of course require, that the service running the API is also used by the customers on a regular basis, storing their ride information as public data. In real life, this could be i.e Strava.
+Fitness clubs with indoor spinning bikes! A fitness club chain could use this API to setup tracking of their indoor spinning bikes maintenance across all their clubs. They could create a client, which could manage the addition of users (each club), addition, modification and deletion of equipment (spinning bikes) and the addition, modification, deletion and retiring of components. Then, if the bikes had the appropriate "smartness" they could be setup to use this API directly to store their usage (ride) data. The fitness club chain management can the do regular checks over the API on which bikes are due to maintenance according to their usage accumulation.
 
-
-
+A bicycle shop could create a client, which could send notifications to past customers. For this they would use this sort of API to access client and equipment information. Then at certain intervals, or times of slow business (i.e during off season, like every October or January) they can query their customers info. The client could check each active component duration against known service intervals. Using this info the bike shop could advertise to their customers that "Hey, did you know your component x is close to next round of maintenance? How about bringing it to service again soon?". This would of course require, that the service running the API is also used by the customers on a regular basis, storing their ride information as public data. In real life, this could be i.e Strava. The bike shop would also need to know the customers account name in order to make the queries.
 
 For this course project work, I will limit the functionality in the client program to only accept manual duration data input. Further development would be to include .gpx-file uploading and parsing.  
 Also, finally, we could integrate with an API of a fitness service like Strava or Suunto Movescount, where our devices automatically upload recordings and automate the system, further removing manual input from the user.
