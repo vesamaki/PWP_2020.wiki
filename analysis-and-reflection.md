@@ -78,7 +78,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 :pencil2: *Write here your text*
 
-
+One additional functionality could be to allow addition of used components. In the request the client could specify the current hours accumulated for a component, while adding it.
 
 ## Lessons learnt
 
@@ -198,8 +198,8 @@ Make sincere comments about the course. How this course could be improved? What 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
+||||
