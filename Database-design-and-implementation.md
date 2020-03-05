@@ -108,7 +108,8 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 
 :pencil2: *The table can have the following structure*
 
-**Model: User**
+Model: **User**  
+Table for storing user info, keeping it simple.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
@@ -117,21 +118,30 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
 
 
-**Model: Equipment**
+Model: **Equipment**  
+Table for storing equipment information.  
+Category for type of riding so this could be "road bike", "mountain-bike" or something else. However, structure not restricted to bikes, so "Helmet-light" could work just as well.  
+Equipment can be optionally named, but brand and model are compulsory.  
+Equipment considered as "retired", if date_retired is given.  
+Equipment tied to owner with foreign key of User.id. Thus a user can have more than one equipment.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
 |	name	|	String(64)	|		|		|	Nullable	|		|
-|	category	|	String(64)	|		|	Road-bike, MTB, Front-light, etc. bike or top class	|	Not Nullable	|		|
+|	category	|	String(64)	|		|	Road-bike, MTB, Helmet-light, etc. bike or top class	|	Not Nullable	|		|
 |	brand	|	String(64)	|		|		|	Not Nullable	|		|
 |	model	|	String(128)	|		|		|	Not Nullable	|		|
-|	date_added	|	DateTime	|		|	When equipment was taken to use	|	Not Nullable	|		|
-|	date_retired	|	DateTime	|		|	When the equipment was taken out of use	|	Nullable	|		|
+|	date_added	|	DateTime	|	Format: YYYY-MM-DD HH:MI:SS. 	|	When equipment was taken to use	|	Not Nullable	|		|
+|	date_retired	|	DateTime	|	Must be greater than date_added. Format: YYYY-MM-DD HH:MI:SS. 	|	When the equipment was taken out of use	|	Nullable	|		|
 |	owner	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
 
-**Model: Component**
+Model: **Component**  
+Table for components. Similar to equipment.  
+Component can be optionally named, but brand and model are compulsory.  
+Category for type of equipment in the associated equipment. However, structure not restricted to biking, so a "battery" could be a component of a Helmet-light.  
+Equipment can have many components associated with it through equipment_id foreign key from Equipment.id.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
@@ -141,11 +151,15 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |	category	|	String(64)	|		|	Front-tire, rear-derailleur, battery, etc. component or subclass	|	Not Nullable	|		|
 |	brand	|	String(64)	|		|		|	Not Nullable	|		|
 |	model	|	String(128)	|		|		|	Not Nullable	|		|
-|	date_added	|	DateTime	|		|	When component was installed	|	Not Nullable	|		|
-|	date_retired	|	DateTime	|		|	When component was removed	|	Nullable	|		|
-|	equipment_id	|	Integer	|	Positive values	|	Associated equipment id	|		|	FK	|
+|	date_added	|	DateTime	|	Format: YYYY-MM-DD HH:MI:SS. 	|	When component was installed	|	Not Nullable	|		|
+|	date_retired	|	DateTime	|	Must be greater than date_added. Format: YYYY-MM-DD HH:MI:SS. 	|	When component was removed	|	Nullable	|		|
+|	equipment_id	|	Integer	|	Positive values	|	Associated equipment id	|	Unique	|	FK	|
 
-**Model: Ride**
+Model: **Ride**  
+Table for storing rides.  
+Ride can optionally be given a name.  
+Each ride is associated with only one equipment, which was used in it.  
+Each ride is associated with a user (or users in the case of tandem-bikes), who rode it.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
@@ -153,8 +167,8 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
 |	name	|	String(64)	|		|		|	Nullable	|		|
 |	duration	|	integer	|		|	Duration of ride in seconds	|	Not Nullable	|		|
-|	datetime	|	DateTime	|		|	UTC-time	|	Not Nullable	|		|
-|	equipment_id	|	Integer	|	Positive values	|	Id of equipment	|		|	FK	|
+|	datetime	|	DateTime	|	Format: YYYY-MM-DD HH:MI:SS. 	|	UTC-time	|	Not Nullable	|		|
+|	equipment_id	|	Integer	|	Positive values	|	Id of equipment	|	Unique	|	FK	|
 |	rider	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
