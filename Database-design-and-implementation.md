@@ -108,12 +108,54 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 
 :pencil2: *The table can have the following structure*
 
+**Model: User**
+
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|||||||
-|||||||
-|||||||
+|	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	name	|	String(64)	|		|		|	Not Nullable	|		|
+|	equipment_id	|	Integer	|		|	Id of equipment entry	|		|	FK	|
+|	ride_id	|	Integer	|		|	Id of ride entry	|		|	FK	|
+
+**Model: Equipment**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	name	|	String(64)	|		|		|	Nullable	|		|
+|	category	|	String(64)	|		|	Road-bike, MTB, Front-light, etc. bike or top class	|	Unique	|		|
+|	brand	|	String(64)	|		|		|		|		|
+|	model	|	String(128)	|		|		|		|		|
+|	date_added	|	Date	|		|	When equipment was taken to use	|	Not Nullable	|		|
+|	date_retired	|	Date	|		|	When the equipment was taken out of use	|	Nullable	|		|
+|	component_id	|	Integer	|		|	Id of component entry	|		|	FK	|
+
+**Model: Component**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	name	|	String(64)	|		|		|	Nullable	|		|
+|	category	|	String(64)	|		|	Front-tire, rear-derailleur, battery, etc. component or subclass	|	Unique	|		|
+|	brand	|	String(64)	|		|		|		|		|
+|	model	|	String(128)	|		|		|		|		|
+|	date_added	|	Date	|		|	When component was installed	|	Not Nullable	|		|
+|	date_retired	|	Date	|		|	When component was removed	|	Nullable	|		|
+
+**Model: Ride**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	name	|	String(64)	|		|		|	Nullable	|		|
+|	duration	|	integer	|		|	Duration of ride in seconds	|	Not Nullable	|		|
+|	date	|	Date	|		|		|	Not Nullable	|		|
+|	time	|	Time	|		|	UTC-time	|	Not Nullable	|		|
+|	equipment_id	|	Integer	|		|		|		|	FK	|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
