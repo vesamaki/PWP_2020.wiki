@@ -114,9 +114,8 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
-|	name	|	String(64)	|		|		|	Not Nullable	|		|
-|	equipment_id	|	Integer	|		|	Id of equipment entry	|		|	FK	|
-|	ride_id	|	Integer	|		|	Id of ride entry	|		|	FK	|
+|	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
+
 
 **Model: Equipment**
 
@@ -125,12 +124,12 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
 |	name	|	String(64)	|		|		|	Nullable	|		|
-|	category	|	String(64)	|		|	Road-bike, MTB, Front-light, etc. bike or top class	|	Unique	|		|
-|	brand	|	String(64)	|		|		|		|		|
-|	model	|	String(128)	|		|		|		|		|
-|	date_added	|	Date	|		|	When equipment was taken to use	|	Not Nullable	|		|
-|	date_retired	|	Date	|		|	When the equipment was taken out of use	|	Nullable	|		|
-|	component_id	|	Integer	|		|	Id of component entry	|		|	FK	|
+|	category	|	String(64)	|		|	Road-bike, MTB, Front-light, etc. bike or top class	|	Not Nullable	|		|
+|	brand	|	String(64)	|		|		|	Not Nullable	|		|
+|	model	|	String(128)	|		|		|	Not Nullable	|		|
+|	date_added	|	DateTime	|		|	When equipment was taken to use	|	Not Nullable	|		|
+|	date_retired	|	DateTime	|		|	When the equipment was taken out of use	|	Nullable	|		|
+|	owner	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
 
 **Model: Component**
 
@@ -139,11 +138,12 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
 |	name	|	String(64)	|		|		|	Nullable	|		|
-|	category	|	String(64)	|		|	Front-tire, rear-derailleur, battery, etc. component or subclass	|	Unique	|		|
-|	brand	|	String(64)	|		|		|		|		|
-|	model	|	String(128)	|		|		|		|		|
-|	date_added	|	Date	|		|	When component was installed	|	Not Nullable	|		|
-|	date_retired	|	Date	|		|	When component was removed	|	Nullable	|		|
+|	category	|	String(64)	|		|	Front-tire, rear-derailleur, battery, etc. component or subclass	|	Not Nullable	|		|
+|	brand	|	String(64)	|		|		|	Not Nullable	|		|
+|	model	|	String(128)	|		|		|	Not Nullable	|		|
+|	date_added	|	DateTime	|		|	When component was installed	|	Not Nullable	|		|
+|	date_retired	|	DateTime	|		|	When component was removed	|	Nullable	|		|
+|	equipment_id	|	Integer	|	Positive values	|	Associated equipment id	|		|	FK	|
 
 **Model: Ride**
 
@@ -153,9 +153,9 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
 |	name	|	String(64)	|		|		|	Nullable	|		|
 |	duration	|	integer	|		|	Duration of ride in seconds	|	Not Nullable	|		|
-|	date	|	Date	|		|		|	Not Nullable	|		|
-|	time	|	Time	|		|	UTC-time	|	Not Nullable	|		|
-|	equipment_id	|	Integer	|		|		|		|	FK	|
+|	datetime	|	DateTime	|		|	UTC-time	|	Not Nullable	|		|
+|	rider	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
+|	equipment_id	|	Integer	|	Positive values	|	Id of equipment	|		|	FK	|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
