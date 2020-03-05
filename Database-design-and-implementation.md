@@ -154,8 +154,8 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 |	name	|	String(64)	|		|		|	Nullable	|		|
 |	duration	|	integer	|		|	Duration of ride in seconds	|	Not Nullable	|		|
 |	datetime	|	DateTime	|		|	UTC-time	|	Not Nullable	|		|
-|	rider	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
 |	equipment_id	|	Integer	|	Positive values	|	Id of equipment	|		|	FK	|
+|	rider	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
@@ -163,6 +163,17 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 
 [ER Diagram with LucidChart](https://www.lucidchart.com/invitations/accept/8b056755-578b-41f5-bf48-20b70ff5d87a)
 
+
+**Just notes**
+
+For User
+Count of rides available through query.
+Accumulated ride duration available through query.
+For Equipment
+Retiring of equipment retires all associated components
+Requesting equipment data will query all components and subquery each components duration. (See below function description and run it for all components associated with equipment)
+For Component
+Accumulated duration for a component is queried upon request. Make a query, which will return the sum of all rides duration done with equipment using this component from date_added to date_retired. ...probably going to need some help with this....
 
 ## Database implementation
 ---
