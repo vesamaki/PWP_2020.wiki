@@ -121,7 +121,8 @@ Table for storing user info, keeping it simple.
 Model: **Equipment**  
 Table for storing equipment information.  
 Category for type of riding so this could be "road bike", "mountain-bike" or something else. However, structure not restricted to bikes, so "Helmet-light" could work just as well.  
-Equipment can be optionally named, but brand and model are compulsory.  
+Equipment must be uniquely named. Brand and model are compulsory.  
+Equipment name and owner form a unique constraint.
 Equipment considered as "retired", if date_retired is given.  
 Equipment tied to owner with foreign key of User.id. Thus a user can have more than one equipment.
 
@@ -129,13 +130,13 @@ Equipment tied to owner with foreign key of User.id. Thus a user can have more t
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
-|	name	|	String(64)	|		|		|	Nullable	|		|
+|	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
 |	category	|	String(64)	|		|	Road-bike, MTB, Helmet-light, etc. bike or top class	|	Not Nullable	|		|
 |	brand	|	String(64)	|		|		|	Not Nullable	|		|
 |	model	|	String(128)	|		|		|	Not Nullable	|		|
 |	date_added	|	DateTime	|	Format: YYYY-MM-DD HH:MI:SS. 	|	When equipment was taken to use	|	Not Nullable	|		|
 |	date_retired	|	DateTime	|	Must be greater than date_added. Format: YYYY-MM-DD HH:MI:SS. 	|	When the equipment was taken out of use	|	Nullable	|		|
-|	owner	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
+|	owner	|	Integer	|	Positive values	|	Id of user	|	Set to null, if user deleted	|	FK	|
 
 Model: **Component**  
 Table for components. Similar to equipment.  
@@ -157,7 +158,9 @@ Equipment can have many components associated with it through equipment_id forei
 
 Model: **Ride**  
 Table for storing rides.  
-Ride can optionally be given a name.  
+Ride must be given a name.
+Ride name and equipment_id form a unique constraint.
+Duration must be greater than zero.
 Each ride is associated with only one equipment, which was used in it.  
 Each ride is associated with a user (or users in the case of tandem-bikes), who rode it.
 
@@ -165,8 +168,8 @@ Each ride is associated with a user (or users in the case of tandem-bikes), who 
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
-|	name	|	String(64)	|		|		|	Nullable	|		|
-|	duration	|	integer	|		|	Duration of ride in seconds	|	Not Nullable	|		|
+|	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
+|	duration	|	integer	|	Greater than zero	|	Duration of ride in seconds	|	Not Nullable	|		|
 |	datetime	|	DateTime	|	Format: YYYY-MM-DD HH:MI:SS. 	|	UTC-time	|	Not Nullable	|		|
 |	equipment_id	|	Integer	|	Positive values	|	Id of equipment	|	Unique	|	FK	|
 |	rider	|	Integer	|	Positive values	|	Id of user	|		|	FK	|
