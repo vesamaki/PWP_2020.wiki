@@ -115,15 +115,34 @@ You can get a maximum of 2.5 points after completing this section.
 
 :pencil2: *This table might serve you as a guide*
 
-|  Resource name       | Resource url | Resource description |
-|:-------------------: |:------------:|:--------------------:|
-|Resource Name 1       |              |                      |
-|Resource Name 2       |              |                      |
+Notes for the Client design: Our goal is to find out what is the cumulative duration of each individual component. This information can be calculated by first sending a GET-request for Equipment item. In addition to equipment item data, this will also list all components associated with the equipment. Second, we send a GET-request for Rides by equipment, which will return a list of rides with durations. Then for each component of the equipment, we set date_added as a filter condition and go through the list of rides. Ride datetime must be greater than or equal to date_added. From the resulting ride list we sum up all duration values.
+
+On the other hand, could this be an automatically triggered function in the backend? Component-model could have a column "hours", which is updated by the function. The function could be auto-triggered, when specific data (such as new rides) is added or updated in the database, or maybe more simply, commanded by the client through the API.
+
+The backend function could be triggered with a POST-request to Ride item -resource. The request body must have a unique item telling, which equipment the ride was ridden with. Thus, we can use this as a parameter in our function to update the hours data of all components associated with the equipment. This must, of course, be done after inserting the new ride to the database.
+
+This way the client program could be at least that much simpler.
+
+
+|  Resource name      		| Resource url 												| Resource description				|
+|:-------------------		|:------------												|:--------------------				|
+|User collection      		|/api/users/												|All users of our API.				|
+|User item					|/api/users/{user}/											|Single user representation. Incorporates ride collection.	|
+|Equipment by user			|/api/users/{user}/all_equipment/							|All equipment owned by a user.		|
+|Equipment item				|/api/users/{user}/all_equipment/{equipment}/				|Single equipment representation. Incorporates component collection.	|
+|Component item				|/api/users/{user}/all_equipment/{equipment}/{component}/	|Single component representation.	|
+|Rides by user				|/api/users/{user}/rides/									|All rides ridden by a user.	|
+|Rides by equipment			|/api/users/{user}/all_equipment/{equipment}/rides/			|All rides ridden with an equipment. This is needed to sum up duration, while using component date_added as filter condition. 	|
+|Ride item					|/api/users/{user}/rides/{ride}/							|Single ride representation.	|
+|All equipment collection	|/api/all_equipment/										|All equipment of our API. Eg. for statistics.	|
+|All components collection	|/api/components/											|All components of our API. Eg. for statistics.	|
+|All rides collection		|/api/rides/												|All rides of our API. Eg. for statistics.	|
+
 
 
 :pencil2: *Draw here your state machine diagram*
 
-
+![API State diagram](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/PWP_DL3_API_State_diagram.png)
 
 ## Uniform interface
 
@@ -161,14 +180,77 @@ ___
 
 :pencil2: *This table might serve you as a guide*
 
-|         | **GET**|**PUT**|**PATCH**|**POST**|**DELETE**|
-|:------: |:------:|:-----:|:-------:|:------:|:--------:|
-|Resource Name 1|||||| 
-|Resource Name 2||||||  
-|Resource Name 3||||||  
-|Resource Name 4|||||| 
-|Resource Name 5||||||  
+### Resource action table ###  
 
+|Resource Name				|	GET		|	POST	|	PUT		|	DELETE	|  
+|:--------------------------|:---------:|:---------:|:---------:|:---------:|  
+|User collection			|	__X__	|	__X__	|	-		|	-		|  
+|User item					|	__X__	|	-		|	__X__	|	-		|  
+|Equipment by User			|	__X__	|	__X__	|	-		|	-		|  
+|Equipment item				|	__X__	|	__X__	|	__X__	|	__X__	|  
+|Component item				|	__X__	|	-		|	__X__	|	__X__	|  
+|Rides by user				|	__X__	|	__X__	|	-		|	-		|  
+|Rides by equipment			|	__X__	|	-		|	-		|	-		|  
+|Ride item					|	__X__	|	-		|	__X__	|	__X__	|  
+|All equipment collection	|	__X__	|	-		|	-		|	-		|  
+|All components collection	|	__X__	|	-		|	-		|	-		|    
+|All rides collection		|	__X__	|	-		|	-		|	-		|   
+
+#### Resource action descriptions ####  
+|User collection|/api/users/|  
+|:--------------|:----------|  
+|GET|Gets a list of all users|  
+|POST|Adds a new user|  
+
+|User item		|/api/users/{user}/|
+|:--------------|:----------|  
+|GET|Gets user's data|  
+|PUT|Updates user's data|  
+
+|Equipment by User|/api/users/{user}/all_equipment/|  
+|:--------------|:----------|  
+|GET|Gets a list of equipment owned by a user	|  
+|POST|Adds a new equipment	|  
+
+|Equipment item|/api/users/{user}/all_equipment/{equipment}/|  
+|:--------------|:----------|  
+|GET|Gets equipment's data. Includes collection of associated components 	|  
+|POST|Adds a new component to equipment	|  
+|PUT|Updates equipment's data	|  
+|DELETE|Deletes equipment		|  
+
+|Component item|/api/users/{user}/all_equipment/{equipment}/{component}/|  
+|:--------------|:----------|  
+|GET|Gets component's data	|  
+|PUT|Updates component's data	|  
+|DELETE|Deletes component		|  
+
+|Rides by user|/api/users/{user}/rides/|  
+|:--------------|:----------|  
+|GET|Gets a list of rides ridden by a user	|  
+|POST|Adds a new ride	|  
+
+|Rides by equipment|/api/users/{user}/all_equipment/{equipment}/rides/|  
+|:--------------|:----------|  
+|GET|Gets a list of rides ridden with an equipment	|  
+
+|Ride item|/api/users/{user}/rides/{ride}/|  
+|:--------------|:----------|  
+|GET|Gets ride's data	|  
+|PUT|Updates ride's data	|  
+|DELETE|Deletes ride		|  
+
+|All equipment collection|/api/all_equipment/|  
+|:--------------|:----------|  
+|GET|Gets a list of all equipment	|  
+
+|All components collection|/api/components/|  
+|:--------------|:----------|  
+|GET|Gets a list of all components	|  
+
+|All rides collection|/api/rides/|  
+|:--------------|:----------|  
+|GET|Gets a list of all rides	|  
 
 
 ## API design
@@ -181,7 +263,7 @@ ___
 
 <bloquote>
 <p>Use any of the tools presented in Exercise 2 (e.g. Apiary) to document the API. Follow the format specified in that exercise also.
-You can take the <a href="http://docs.tvflix.apiary.io/">TVflix service REST API</a> or <a href="https://cryptotrading.docs.apiary.io/#">Cryptotrading API</a>(created by previous year students) as a model. 
+You can take the <a href="http://docs.tvflix.apiary.io/">TVflix service REST API</a> or <a href="https://cryptotrading.docs.apiary.io/#">Cryptotrading API</a>(created by previous year students) as a model.
 
 
 For all resources you must cover:
@@ -189,7 +271,7 @@ For all resources you must cover:
 <li>The possible HTTP methods exposed by this resource</li>
 <li>The headers in the request and responses</li>
 <li>The media type utilized (in the response Content-Type header). If you are utilizing your own media-type you must describe it in the section Own media type implementation.</li>
-<li>If you are using an hypermedia type you must provide the profile utilized, including. 
+<li>If you are using an hypermedia type you must provide the profile utilized, including.
 <ul>
 <li>Link relations. Include methods and format of the requests if they are defined in the media type. Use as much as possible IANA defined relations.</li>
 <li>Semantic descriptors. If you utilize a descriptor used in some other profile (e.g. <a href="http://schema.org/docs/schemas.html">schema.org</a>) provide the link. </li>
@@ -299,7 +381,7 @@ You can get a maximum of 8.0 points in this section:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
