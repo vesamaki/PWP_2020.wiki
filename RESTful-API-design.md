@@ -324,7 +324,7 @@ You can get a maximum of 13.75 points in this section:
 
 __NOTE!__  
 Above I've defined eleven resources. However, because of time constraints, for the API Design and implementation I will only select the following resources:  
-|					|			|  
+|Resource name		|Resource	|  
 |:--------------	|:----------|  
 |User collection	|/api/users/|  
 |User item			|/api/users/{user}/|  
@@ -337,7 +337,7 @@ The reduced state diagram for the design and implementation:
 
 :pencil2: <strong>Include here the link to the hypermedia API documentation </strong>
 
-
+[Apiary API documentation](https://cyclistequipmentusageapipwpcourse.docs.apiary.io/#)
 
 ## REST conformance
 
