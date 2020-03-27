@@ -322,7 +322,18 @@ You can get a maximum of 13.75 points in this section:
 
 ---
 
+__NOTE!__  
+Above I've defined eleven resources. However, because of time constraints, for the API Design and implementation I will only select the following resources:  
+|					|			|  
+|:--------------	|:----------|  
+|User collection	|/api/users/|  
+|User item			|/api/users/{user}/|  
+|Equipment by user	|/api/users/{user}/all_equipment/|  
+|Equipment item		|/api/users/{user}/all_equipment/{equipment}/|  
+|Component item		|/api/users/{user}/all_equipment/{equipment}/{component}/|  
 
+The reduced state diagram for the design and implementation:  
+[API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)
 
 :pencil2: <strong>Include here the link to the hypermedia API documentation </strong>
 

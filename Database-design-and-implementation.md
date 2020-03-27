@@ -183,13 +183,13 @@ Each ride is associated with a user (or users in the case of tandem-bikes), who 
 
 **Just notes**
 
-For User
-Count of rides available through query.
-Accumulated ride duration available through query.
-For Equipment
-Retiring of equipment retires all associated components
-Requesting equipment data will query all components and subquery each components duration. (See below function description and run it for all components associated with equipment)
-For Component
+For User  
+Count of rides available through query.  
+Accumulated ride duration available through query.  
+For Equipment  
+Retiring of equipment retires all associated components  
+Requesting equipment data will query all components and subquery each components duration. (See below function description and run it for all components associated with equipment)  
+For Component  
 Accumulated duration for a component is queried upon request. Make a query, which will return the sum of all rides duration done with equipment using this component from date_added to date_retired. ...probably going to need some help with this....
 
 ## Database implementation
