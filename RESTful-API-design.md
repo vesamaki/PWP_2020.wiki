@@ -323,7 +323,7 @@ You can get a maximum of 13.75 points in this section:
 ---
 
 __NOTE!__  
-Above I've defined eleven resources. However, because of time constraints, for the API Design and implementation I will only select the following resources:  
+Above I've defined eleven resources. However, because of time constraints, for the API design and implementation I will only select the following resources:  
 |Resource name		|Resource	|  
 |:--------------	|:----------|  
 |User collection	|/api/users/|  
@@ -333,7 +333,12 @@ Above I've defined eleven resources. However, because of time constraints, for t
 |Component item		|/api/users/{user}/all_equipment/{equipment}/{component}/|  
 
 The reduced state diagram for the design and implementation:  
-![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)
+![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)  
+
+__NOTE__  
+May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null.
+
+
 
 :pencil2: <strong>Include here the link to the hypermedia API documentation </strong>
 
