@@ -348,7 +348,7 @@ The reduced state diagram for the design and implementation:
 </summary>
 
 <bloquote>
-Explain briefly how your API meets REST principles. Focus specially in the four principles: <strong>Addressability, Uniform interface, Connectedness, Statlessness</strong>
+Explain briefly how your API meets REST principles. Focus specially in the four principles: <strong>Addressability, Uniform interface, Connectedness, Statelessness</strong>
 
 </bloquote>
 
