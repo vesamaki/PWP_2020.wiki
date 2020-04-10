@@ -123,6 +123,15 @@ The backend function could be triggered with a POST-request to Ride item -resour
 
 This way the client program could be at least that much simpler.
 
+**Separate note**  
+Regarding inserting optional data to db with POST or PUT: Include the optionals in the client request, but leave them empty. I.e. 
+{  
+  "handle": "donkey",  
+  "weight": 1.20,  
+  "price": 20.00,  
+  "test": ""  
+}  
+
 
 |  Resource name      		| Resource url 												| Resource description				|
 |:-------------------		|:------------												|:--------------------				|
