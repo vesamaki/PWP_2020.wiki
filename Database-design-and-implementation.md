@@ -109,7 +109,7 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 :pencil2: *The table can have the following structure*
 
 Model: **User**  
-Table for storing user info, keeping it simple.
+Table for storing user info, keeping it simple.  
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
@@ -121,10 +121,10 @@ Table for storing user info, keeping it simple.
 Model: **Equipment**  
 Table for storing equipment information.  
 Category for type of riding so this could be "road bike", "mountain-bike" or something else. However, structure not restricted to bikes, so "Helmet-light" could work just as well.  
-Equipment must be uniquely named. Brand and model are compulsory.  
-Equipment name and owner form a unique constraint.
+Equipment must be uniquely named. Category, brand, model and date_added are also compulsory.  
+Equipment name and owner form a unique constraint.  
 Equipment considered as "retired", if date_retired is given.  
-Equipment tied to owner with foreign key of User.id. Thus a user can have more than one equipment.
+Equipment tied to owner with foreign key of User.id. Thus a user can have more than one equipment.  
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
@@ -140,9 +140,11 @@ Equipment tied to owner with foreign key of User.id. Thus a user can have more t
 
 Model: **Component**  
 Table for components. Similar to equipment.  
-Component can be optionally named, but brand and model are compulsory.  
-Category for type of equipment in the associated equipment. However, structure not restricted to biking, so a "battery" could be a component of a Helmet-light.  
-Equipment can have many components associated with it through equipment_id foreign key from Equipment.id.
+Component can be optionally named. Category, brand, model and date_added are compulsory.  
+Category for type of component in the associated equipment. However, structure not restricted to biking, so a "battery" could be a component of a Helmet-light.  
+Component category and date_retired form a unique constraint.  
+Component considered "retired", if date_retired is given.  
+A component will be retired if the associated equipment is retired. Implemented in API code.  
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|

@@ -115,7 +115,7 @@ You can get a maximum of 2.5 points after completing this section.
 
 :pencil2: *This table might serve you as a guide*
 
-Notes for the Client design: Our goal is to find out what is the cumulative duration of each individual component. This information can be calculated by first sending a GET-request for Equipment item. In addition to equipment item data, this will also list all components associated with the equipment. Second, we send a GET-request for Rides by equipment, which will return a list of rides with durations. Then for each component of the equipment, we set date_added as a filter condition and go through the list of rides. Ride datetime must be greater than or equal to date_added. From the resulting ride list we sum up all duration values.
+Notes for the Client design (WILL NOT BE IMPLEMENTED): Our goal is to find out what is the cumulative duration of each individual component. This information can be calculated by first sending a GET-request for Equipment item. In addition to equipment item data, this will also list all components associated with the equipment. Second, we send a GET-request for Rides by equipment, which will return a list of rides with durations. Then for each component of the equipment, we set date_added as a filter condition and go through the list of rides. Ride datetime must be greater than or equal to date_added. From the resulting ride list we sum up all duration values.
 
 On the other hand, could this be an automatically triggered function in the backend? Component-model could have a column "hours", which is updated by the function. The function could be auto-triggered, when specific data (such as new rides) is added or updated in the database, or maybe more simply, commanded by the client through the API.
 
@@ -336,7 +336,8 @@ The reduced state diagram for the design and implementation:
 ![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)  
 
 __NOTE__  
-May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null.
+May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null.  
+--> Modify UniqueConstraint for Component-model to include category and date_retired. Thus no row can have the same category and dare_retired set to null.
 
 
 

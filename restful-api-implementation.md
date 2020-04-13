@@ -86,10 +86,11 @@ I've defined eleven resources. However, because of time constraints, for the API
 |Component item		|/api/users/{user}/all_equipment/{equipment}/{component}/|  
 
 The reduced state diagram for the design and implementation:  
-  
+
 ![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)  
 
-
+__NOTES__
+How to best manage error responses to different causes, which all raise the same IntegrityError? I.e when using Unique- and CheckConstraints.  
 
 ## Resources implementation
 <details>
