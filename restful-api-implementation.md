@@ -90,7 +90,16 @@ The reduced state diagram for the design and implementation:
 ![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)  
 
 __NOTES__
-How to best manage error responses to different causes, which all raise the same IntegrityError? I.e when using Unique- and CheckConstraints.  
+<ul>
+	<li>How to best manage error responses to different causes, which all raise the same IntegrityError? I.e when using Unique- and CheckConstraints.</li>
+	<li>How to utilize Ex3 builder classes best, when the required control is implemented in a different builder class, than what was used to instantiate the response body? I.e users-all with ComponentBuilder.
+	<ul>
+		<li><strike>Should I just subclass the UserBuilder with ComponentBuilder,</strike> or make copies of the same control to both?  --> Subclassing doesn't seem like the right way to do it.</li>
+		<li>One choice maybe to create a common builder class, which will hold the controls used by further builders commonly? --> Structure seems a bit weird, or at least the idea categorizing by resource.</li>
+		</ul>
+	<li>Resource URIs with PUT. If I change the resource URI it self with PUT, how should I communicate this back to the client. Or should the initial POST create a URI, which cannot be changed anymore...
+	</li>
+</ul>
 
 ## Resources implementation
 <details>
