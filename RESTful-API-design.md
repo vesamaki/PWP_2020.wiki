@@ -115,6 +115,9 @@ You can get a maximum of 2.5 points after completing this section.
 
 :pencil2: *This table might serve you as a guide*
 
+**NOTES**
+<ul>
+<li>
 Notes for the Client design (WILL NOT BE IMPLEMENTED): Our goal is to find out what is the cumulative duration of each individual component. This information can be calculated by first sending a GET-request for Equipment item. In addition to equipment item data, this will also list all components associated with the equipment. Second, we send a GET-request for Rides by equipment, which will return a list of rides with durations. Then for each component of the equipment, we set date_added as a filter condition and go through the list of rides. Ride datetime must be greater than or equal to date_added. From the resulting ride list we sum up all duration values.
 
 On the other hand, could this be an automatically triggered function in the backend? Component-model could have a column "hours", which is updated by the function. The function could be auto-triggered, when specific data (such as new rides) is added or updated in the database, or maybe more simply, commanded by the client through the API.
@@ -122,15 +125,12 @@ On the other hand, could this be an automatically triggered function in the back
 The backend function could be triggered with a POST-request to Ride item -resource. The request body must have a unique item telling, which equipment the ride was ridden with. Thus, we can use this as a parameter in our function to update the hours data of all components associated with the equipment. This must, of course, be done after inserting the new ride to the database.
 
 This way the client program could be at least that much simpler.
+</li>
+<li>Need help with datetime ISO 8601 formats in client input and output from db.
+User to input "2019-11-21 10:20:30", but API to see "2019-11-21T10:20:30"
+API to output "2019-11-21T10:20:30"
+</ul>
 
-**Separate note**  
-Regarding inserting optional data to db with POST or PUT: Include the optionals in the client request, but leave them empty. I.e.  
-{  
-  "handle": "donkey",  
-  "weight": 1.20,  
-  "price": 20.00,  
-  "test": ""  
-}  
 
 
 |  Resource name      		| Resource url 												| Resource description				|
