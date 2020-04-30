@@ -110,16 +110,19 @@ You can get a maximum of <strong>2.75</strong> points after completing this sect
 
 Model: **User**  
 Table for storing user info, keeping it simple.  
+uri is formed by name + id in the API.  
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	uri	|	String(128)	|	Positive values	|		|	Unique	|		|
 |	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
 
 
 Model: **Equipment**  
 Table for storing equipment information.  
+uri is formed by name + id in the API.  
 Category for type of riding so this could be "road bike", "mountain-bike" or something else. However, structure not restricted to bikes, so "Helmet-light" could work just as well.  
 Equipment must be uniquely named. Category, brand, model and date_added are also compulsory.  
 Equipment name and owner form a unique constraint.  
@@ -130,6 +133,7 @@ Equipment tied to owner with foreign key of User.id. Thus a user can have more t
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	uri	|	String(128)	|	Positive values	|		|	Unique	|		|
 |	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
 |	category	|	String(64)	|		|	Road-bike, MTB, Helmet-light, etc. bike or top class	|	Not Nullable	|		|
 |	brand	|	String(64)	|		|		|	Not Nullable	|		|
@@ -140,6 +144,7 @@ Equipment tied to owner with foreign key of User.id. Thus a user can have more t
 
 Model: **Component**  
 Table for components. Similar to equipment.  
+uri is formed by name + id in the API.  
 Component can be optionally named. Category, brand, model and date_added are compulsory.  
 Category for type of component in the associated equipment. However, structure not restricted to biking, so a "battery" could be a component of a Helmet-light.  
 Component category and date_retired form a unique constraint.  
@@ -150,7 +155,8 @@ A component will be retired if the associated equipment is retired. Implemented 
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
-|	name	|	String(64)	|		|		|	Nullable	|		|
+|	uri	|	String(128)	|	Positive values	|		|	Unique	|		|
+|	name	|	String(64)	|		|		|	Not Nullable	|		|
 |	category	|	String(64)	|		|	Front-tire, rear-derailleur, battery, etc. component or subclass	|	Not Nullable	|		|
 |	brand	|	String(64)	|		|		|	Not Nullable	|		|
 |	model	|	String(128)	|		|		|	Not Nullable	|		|
@@ -160,16 +166,18 @@ A component will be retired if the associated equipment is retired. Implemented 
 
 Model: **Ride**  
 Table for storing rides.  
-Ride must be given a name.
-Ride name and equipment_id form a unique constraint.
-Duration must be greater than zero.
+uri is formed by name + id in the API.  
+Ride must be given a name.  
+Ride name and equipment_id form a unique constraint.  
+Duration must be greater than zero.  
 Each ride is associated with only one equipment, which was used in it.  
-Each ride is associated with a user (or users in the case of tandem-bikes), who rode it.
+Each ride is associated with a user (or users in the case of tandem-bikes), who rode it.  
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |	id	|	Integer	|	Positive values	|		|	Unique	|	PK	|
+|	uri	|	String(128)	|	Positive values	|		|	Unique	|		|
 |	name	|	String(64)	|		|		|	Not Nullable, Unique	|		|
 |	duration	|	integer	|	Greater than zero	|	Duration of ride in seconds	|	Not Nullable	|		|
 |	datetime	|	DateTime	|	Format: YYYY-MM-DD HH:MI:SS. 	|	UTC-time	|	Not Nullable	|		|

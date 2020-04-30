@@ -280,6 +280,13 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 Laita tähän Strava API kuvaus
 [Swagger Strava API V3 Playground](https://developers.strava.com/playground/#/)
 
+Strava API V3 is an API provided by the social-fitness network Strava. It uses RESTful calls and it's responses are formatted in JSON. The idea behind my project API rose from me personally using this service, and that it lacks (or at least lacked last time I checked) one certain functionality.  
+The core purpose of the API is to keep track of Athletes workout data. Users can record activities and the site displays statistics and traversed route on map etc. Many social-networking features are also implemented, such as kudoing, adding photos, tagging companions etc. Where my idea specifically rose from is the ability to add gear that users use during workouts, such as bikes. For bikes users can also include components and the service tracks the cumulative distance for each bike and individual components. But it doesn't give you the cumulative usage time, which would be important for the home-mechanic wanting to adhere their components service intervals.
+
+Strava provides a "playground" for getting familiar with the API at [Strava API V3 Playground](https://developers.strava.com/playground/#/). Another for documentation of API is at [Strava Developers](https://developers.strava.com/docs/reference/).  
+The API is a RESTful service, but not Hypermedia driven if I'm interpreting the calls and responses right. The sites show example responses for each resource's HTTP call. The response data is in JSON, and basically for each resource it provides an 'id' (the resource URI) for associated resources. No hypermedia features present.
+
+As an example, Strava's own Mobile app uses the API, as well as many 3rd party services. For example, Elevate for Strava, which provides additional data and statistics based on users data, which it accesses through Strava API. Also, a great number of companies manufacturing fitness tech, such as Garmin and Suunto, provide services that synch data recorded with their devices directly to Strava via the API.
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
