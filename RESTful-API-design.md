@@ -345,8 +345,8 @@ The reduced state diagram for the design and implementation:
 ![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)  
 
 __NOTE__  
-May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null.  
---> Modify UniqueConstraint for Component-model to include category and date_retired. Thus no row can have the same category and dare_retired set to null.
+May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null. **Solved with UniqueContraint on category and date_retired. When adding a component, the first component of a category gets it's date_retired set to "9999-12-31 23:59:59" if user does not specify any date_retired, and this is considered the "active service" component.**
+<strike>--> Modify UniqueConstraint for Component-model to include category and date_retired. Thus no row can have the same category and dare_retired set to null.</strike>
 
 
 
