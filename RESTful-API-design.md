@@ -118,7 +118,7 @@ You can get a maximum of 2.5 points after completing this section.
 **NOTES**
 <ul>
 <li>
-Notes for the Client design (WILL NOT BE IMPLEMENTED): Our goal is to find out what is the cumulative duration of each individual component. This information can be calculated by first sending a GET-request for Equipment item. In addition to equipment item data, this will also list all components associated with the equipment. Second, we send a GET-request for Rides by equipment, which will return a list of rides with durations. Then for each component of the equipment, we set date_added as a filter condition and go through the list of rides. Ride datetime must be greater than or equal to date_added. From the resulting ride list we sum up all duration values.
+Notes for the Client design (WAS NOT IMPLEMENTED): Our goal is to find out what is the cumulative duration of each individual component. This information can be calculated by first sending a GET-request for Equipment item. In addition to equipment item data, this will also list all components associated with the equipment. Second, we send a GET-request for Rides by equipment, which will return a list of rides with durations. Then for each component of the equipment, we set date_added as a filter condition and go through the list of rides. Ride datetime must be greater than or equal to date_added. From the resulting ride list we sum up all duration values.
 
 On the other hand, could this be an automatically triggered function in the backend? Component-model could have a column "hours", which is updated by the function. The function could be auto-triggered, when specific data (such as new rides) is added or updated in the database, or maybe more simply, commanded by the client through the API.
 
@@ -126,9 +126,10 @@ The backend function could be triggered with a POST-request to Ride item -resour
 
 This way the client program could be at least that much simpler.
 </li>
-<li>Need help with datetime ISO 8601 formats in client input and output from db.
-User to input "2019-11-21 10:20:30", but API to see "2019-11-21T10:20:30"
-API to output "2019-11-21T10:20:30"
+<li><strike>Need help with datetime ISO 8601 formats in client input and output from db.
+User to input "2019-11-21 10:20:30", but API to see "2019-11-21T10:20:30"  
+API to output "2019-11-21T10:20:30"</strike>Solved, although, maybe not an optimal design. Client inputs as "2019-11-21 10:20:30" and API outputs as "2019-11-21T10:20:30".
+</li>
 </ul>
 
 
@@ -345,8 +346,8 @@ The reduced state diagram for the design and implementation:
 ![API State diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/API_Design_diag_short.png)  
 
 __NOTE__  
-May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null. **Solved with UniqueContraint on category and date_retired. When adding a component, the first component of a category gets it's date_retired set to "9999-12-31 23:59:59" if user does not specify any date_retired, and this is considered the "active service" component.**
-<strike>--> Modify UniqueConstraint for Component-model to include category and date_retired. Thus no row can have the same category and dare_retired set to null.</strike>
+May need to think about component uniqueness constraints to enable history of components for each category. Maybe cannot have the name optional, or combine category with date added. Maybe force uniqueness in the API logic so, that only one component per equipment and per category can have date_retired != null. **Solved with UniqueContraint on category and date_retired. When adding a component, the first component of a category gets it's date_retired set to "9999-12-31 23:59:59" if user does not specify any date_retired, and this is considered the "active service" component.**  
+<strike>Modify UniqueConstraint for Component-model to include category and date_retired. Thus no row can have the same category and dare_retired set to null.</strike>
 
 
 
@@ -401,6 +402,10 @@ You can get a maximum of 8.0 points in this section:
 
 
 :pencil2: *Write here your text*
+The API meets REST principles. It is resource oriented and each resource is identified by a URI. In example, each user is a resource identified by the <user> in the URL route or address. The API returns the same data representation for the resource, when it's URL accessed regardless of client. Same goes for equipment and component resources. Therefore, the API is addressable. The API will respond with error messages if access to a resource unknown to the API is attempted.  
+With this API the clients do not need to hold the state of the resources, since all state related information is stored in the API and passed on in the response data. Each HTTP request is independent. In this sense it is stateless.  
+The API conforms with use of Uniform Interface with HTTP methods. Meaning, that every use of an HTTP method (i.e POST) performs equal type of action for each resource of the API. This API uses HTTP methods GET, POST, PUT and DELETE.  
+Lastly, the API uses hypermedia to connect each resource to others according to the API state diagram. The client does not need to know the structure of the API resource hierarchy beforehand, but can follow the links provided with the response data of each resource. This allows for generality in client design. In this API, responses to requests of resource data includes link relations to other resources through the "\@controls" -tagged structure. These links include the related resources address within the API, uniform interface method to use, a title for the resource/action and the possible JSON schema by which to construct the request (if required by the method). There are no isolated resources in the API.  
 
 
 
