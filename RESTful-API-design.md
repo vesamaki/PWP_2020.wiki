@@ -402,9 +402,14 @@ You can get a maximum of 8.0 points in this section:
 
 
 :pencil2: *Write here your text*
+
+
 The API meets REST principles. It is resource oriented and each resource is identified by a URI. In example, each user is a resource identified by the <user> in the URL route or address. The API returns the same data representation for the resource, when it's URL accessed regardless of client. Same goes for equipment and component resources. Therefore, the API is addressable. The API will respond with error messages if access to a resource unknown to the API is attempted.  
+
 With this API the clients do not need to hold the state of the resources, since all state related information is stored in the API and passed on in the response data. Each HTTP request is independent. In this sense it is stateless.  
+
 The API conforms with use of Uniform Interface with HTTP methods. Meaning, that every use of an HTTP method (i.e POST) performs equal type of action for each resource of the API. This API uses HTTP methods GET, POST, PUT and DELETE.  
+
 Lastly, the API uses hypermedia to connect each resource to others according to the API state diagram. The client does not need to know the structure of the API resource hierarchy beforehand, but can follow the links provided with the response data of each resource. This allows for generality in client design. In this API, responses to requests of resource data includes link relations to other resources through the "\@controls" -tagged structure. These links include the related resources address within the API, uniform interface method to use, a title for the resource/action and the possible JSON schema by which to construct the request (if required by the method). There are no isolated resources in the API.  
 
 
