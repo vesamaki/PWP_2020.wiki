@@ -124,9 +124,9 @@ As final words, I'm not sure if I myself as a user of this app would be very int
 
 The use-case diagrams. Made two since I was not sure if the first one was enough.  
 **1\#**   
-![Client Use case diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client_use-case_diagram_#1.png)  
+![Client Use case diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client_use-case_diagram_%231.png)  
 **2\#**  
-![Client Use case diagram long](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client_use-case_diagram_#2.png)  
+![Client Use case diagram long](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client_use-case_diagram_%232.png)  
 
 
 ## Client design
