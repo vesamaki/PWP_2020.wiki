@@ -166,8 +166,8 @@ You can get a maximum of 1.5 points in this section:
 
 :pencil2: *Add your diagrams here*  
 
-It's a CLI client.. not much wiring to do...
-![Client GUI layout](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/GUI_diagram.png)
+It's a CLI client.. not much wireframing to do...
+![Client GUI layout](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client_GUI_diagram.png)
 
 ### Screen workflow
 
@@ -205,6 +205,8 @@ Draw the screen workflow of your client (which are the possible screens that you
 ---
 
 :pencil2: *Add your diagrams here*
+
+![Client screen workflow](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client_screen_workflow.png)
 
 ## Client implementation
 
