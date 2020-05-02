@@ -78,11 +78,11 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 :pencil2: *Write here your text*
 
-There's plenty of future work ideas todo. Starting with for example the fact that while the current API implementation checks all the boxes for course requirements, it cannot perform the core purpose I had in mind in the design. Adding the resources for the Ride resources and actual calculation of accumulated hours used per component is the obvious addition to the API. There also optimization to do with the date and time format for equipment and component resources. Currently all the date_added and date_retired fields need to be in format YYYY-MM-DD hh:mm:ss, but is such precision really necessary for all these? Maybe for the database it could be even microsecond precise, but the client should not need that in their input or display.
+There's plenty of future work ideas todo. Starting with for example the fact that while the current API implementation checks all the boxes for course requirements, it cannot perform the core purpose I had in mind in the design. Adding functionality for the Ride resources and actual calculation of accumulated hours used per component is the obvious todo to the API. There's also optimization to do with the date and time format for equipment and component resources. Currently all the date_added and date_retired fields need to be in format YYYY-MM-DD hh:mm:ss, but is such precision really necessary for all these? Maybe for the database it could be even microsecond precise, but the client should not need that in their input or display.
 
-There's no pagination functionality in the API or the client. It would be useful and quite required if an equipment starts to have tens of components installed.
+There's no pagination functionality in the API or the client. It would be useful and quite required if an equipment start to have tens of components associated.
 
-Todays obvious requirements are encrypted connections and authentication. This is completely lacking from the API and client. ATM, anyone can modify any user's equipment and component data. Not a desirable condition to say to least.
+Todays obvious requirements are encrypted connections and authentication. This is completely lacking from the API and client. ATM, anyone can modify any user's equipment and component data. Not a desirable condition to say the least.
 
 If I had the time, I'd remake the whole client to some graphical UI design. The usability of the CLI tool is not what I'd like to work with on the long run.
 
@@ -125,7 +125,7 @@ Discuss in this section the things that you would have done differently if you s
 
 :pencil2: *Write here your text*
 
-This course again brought up my age old problem of over specifying things and "hoarding" of work. I know I do it because I get (and want to get) excited about the work to pump up motivation. And when I get excited about anything, I do meticulous work and often end up spending too much time optimizing things. In the course of this project, I should have eased of with the db and API design from the start to save me a lot of work hours.
+This course again brought forth my age old problem of over specifying things and "hoarding" of work. I know I do it because I get (and want to get) excited about the work to pump up motivation. And when I get excited about anything, I do meticulous work and often end up spending too much time optimizing things. In the course of this project, I should have eased off with the db and API design from the start to save me a lot of work hours.
 
 The best part of this course has been to understand what RESTful means and idea of "Hypermedia driven API". However, on the practical side, the most useful knowledge and skill I gained were Python skills. Also, especially with unit-testing. I have a concrete understanding what an "API" is.
 
@@ -217,7 +217,7 @@ Also, maybe it's the fact that was not that skilled with python in the beginning
 
 I must say, that the Mattermost concept of having one of the staff to chat with (at best) in real time is a wonderful feature of this course and Oulu University in general. I haven't come across this good service for remote students in other universities. I understand it takes a lot from you, but keep it up, if you can! Generally, the Lovelace platform is also very nice.
 
-During the course I've had other things for feedback, but I've written those to the exercise feedbacks of Lovelace.
+During the course I've had other things in mind as feedback, but I've written many of those to the exercise feedbacks of Lovelace.
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
