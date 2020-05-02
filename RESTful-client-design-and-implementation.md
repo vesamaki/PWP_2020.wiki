@@ -164,7 +164,10 @@ You can get a maximum of 1.5 points in this section:
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: *Add your diagrams here*  
+
+It's a CLI client.. not much wiring to do...
+![Client GUI layout](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/GUI_diagram.png)
 
 ### Screen workflow
 
