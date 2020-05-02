@@ -10,7 +10,7 @@
 </summary>
 
 <bloquote>
-In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. The application MUST provide a GUI for a user to control it. If you want to implement a machine-to-machine application please contact the assistants first.  If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
+In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. The application MUST provide a GUI for a user to control it. If you want to implement a machine-to-machine application please contact the assistants first.  If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4.
 
 It is not mandatory to write code for test the application. Client testing would be considered extra work.</strong>
 <h3>CHAPTER GOALS</h3>
@@ -116,6 +116,17 @@ You can get a maximum of 2.0 points in this section:
 
 :pencil2: *Write here your text*
 
+The application is just a rudimentary design using a command line interface to access the API. With this app, after inputing the base URL of the API (i.e. http://localhost:5000/api/) one can "browse" the resources of the API by following the link relations contained with each resource response. It supports all the Uniform Interface methods used by the API (GET, POST, PUT and DELETE) and users can view, create, modify and delete resources in the API with this application. Using this application users can create a library of their equipment and the components installed, and generally utilize all functionality provided by the API. It stores no state other than the latest href used to retrieve a information of a resource. This href is conditionally updated based on the actions taken, and not updated in the case of an error.
+
+I tried to build an app with as much generality as possible, so that it would not need to base it's workings on anything specific of my API, for example the schemas. However, I ran out of time, and had to take the short way and it's not currently entirely general. Mostly in terms of the post and put methods.
+
+As final words, I'm not sure if I myself as a user of this app would be very interested in it. It's not very user friendly to be honest. But, if I would update the API to include the Ride-parts and the actual recording of accumulated duration per component, one could very well use this app occasionally to check upon their components.
+
+The use-case diagrams. Made two since I was not sure if the first one was enough.  
+**1\#**   
+![Client Use case diagram short](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client use-case diagram #1.png)  
+**2\#**  
+![Client Use case diagram long](https://github.com/vesamaki/PWP_2020/blob/master/imgWiki/Client use-case diagram #2.png)  
 
 
 ## Client design
@@ -271,8 +282,8 @@ Draw the screen workflow of your client (which are the possible screens that you
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
+||||
